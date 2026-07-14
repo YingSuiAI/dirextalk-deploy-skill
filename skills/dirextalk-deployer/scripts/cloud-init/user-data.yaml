@@ -1,0 +1,24 @@
+#cloud-config
+# user-data.yaml - runs once on first EC2 boot as cloud-init user-data.
+#
+# Flow: install Docker -> write deployment files -> generate local secrets ->
+# docker compose up -> wait for message-server bootstrap credentials.
+
+package_update: false
+package_upgrade: false
+
+write_files:
+  - path: /var/dirextalk-message-server/.env
+    permissions: '0600'
+    content: |
+      DOMAIN=__DOMAIN__
+      ACME_EMAIL=__ACME_EMAIL__
+      MESSAGE_SERVER_IMAGE=__MESSAGE_SERVER_IMAGE__
+
+runcmd:
+  - |
+    if ! command -v docker >/dev/null 2>&1; then
+      curl -fsSL https://get.docker.com | sh
+    fi
+  - systemctl enable --now docker
+  - bash /var/dirextalk-message-server/updater/bootstrap-host.sh

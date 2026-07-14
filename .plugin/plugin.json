@@ -1,0 +1,20 @@
+{
+  "name": "dirextalk-deployer",
+  "version": "0.1.34",
+  "description": "Deploy, resume, verify, destroy, and locally wire a production Dirextalk message server on AWS.",
+  "author": {
+    "name": "YingSuiAI",
+    "url": "https://github.com/YingSuiAI"
+  },
+  "homepage": "https://github.com/YingSuiAI/dirextalk-deployer",
+  "repository": "https://github.com/YingSuiAI/dirextalk-deploy-skill",
+  "license": "MIT",
+  "keywords": [
+    "dirextalk",
+    "aws",
+    "deployment",
+    "messaging",
+    "agent-skill"
+  ],
+  "skills": "./skills/"
+}
